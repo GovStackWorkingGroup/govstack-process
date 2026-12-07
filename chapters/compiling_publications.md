@@ -102,7 +102,7 @@ authors:
 | Field | Required | Content |
 |---|---|---|
 | `name` | yes | The person's name as it is shown in the publication. |
-| `roles` | yes | One or more of `Author`, `Editor`, `Contributor`. |
+| `roles` | yes | One or more of `Author`, `Editor`, `Contributor`, `Reviewer`. |
 | `urn` | yes | The person's identifier, `govstack:person:<id>`. Use the same identifier in every publication the person is credited in (see *Person identifiers* in `govstack_namespaces.md`). |
 | `url` | no | The person's page on a GovStack website. The pages are built later from the person records in GovStack Records. |
 
