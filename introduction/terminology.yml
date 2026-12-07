@@ -1,14 +1,20 @@
 # Terminology of the GovStack Process.
 #
+# The format is set in Crafting GovStack Terminologies (govstack:terminology), chapter
+# Structure of a Term entry, section Machine-readable form.
+#
 # Entry fields:
 #   term:        preferred term
 #   abbreviation: optional
 #   definition:  the definition as used in GovStack
-#   origin:      adopted  - definition quoted unchanged from the source
+#   urn:         identifier of the term; left empty until term identifiers are defined
+#   origin:      optional; govstack when omitted
+#                adopted  - definition quoted unchanged from the source
 #                adapted  - definition based on the source, modified; the note says how
 #                govstack - definition written by GovStack
-#   source:      citation of the source, with clause or section
-#   notes:       optional notes to entry
+#   source:      citation of the source, with clause or section; required when origin is
+#                adopted or adapted
+#   notes:       optional notes to entry: clarifications, never a continuation of the definition
 #   related:     optional list of related terms in this file
 
 terms:
@@ -18,6 +24,7 @@ terms:
       abstract framework for understanding significant relationships among the entities of some
       environment, and for the development of consistent standards or specifications supporting
       that environment
+    urn:
     origin: adopted
     source: >-
       OASIS, Reference Model for Service Oriented Architecture 1.0, OASIS Standard,
@@ -35,6 +42,7 @@ terms:
   - term: reference architecture
     definition: >-
       reference model mapped onto the elements that realize it and the relationships between them
+    urn:
     origin: adapted
     source: >-
       Bass, Clements, Kazman, Software Architecture in Practice, 2nd edition, Addison-Wesley,
@@ -74,6 +82,7 @@ terms:
       reference architecture that explains the significant relationships among the actors,
       services, capabilities and information of one domain, and maps those capabilities onto the
       roles performed by Building Block specifications
+    urn:
     origin: govstack
     source: GovStack Process, chapter Reference Architectures.
     notes:
@@ -89,6 +98,7 @@ terms:
     definition: >-
       function that a Building Block, or a component not yet specified, performs within a domain,
       as described in a Domain Reference Architecture
+    urn:
     origin: govstack
     source: GovStack Process, chapter GovStack Publications, Role graduation.
     notes:
@@ -102,6 +112,7 @@ terms:
     definition: >-
       function that a domain needs in order to deliver its services, described independently of
       the components that implement it
+    urn:
     origin: govstack
     source: GovStack Process, chapter Reference Architectures, Part 1.4.
     notes:
@@ -118,6 +129,7 @@ terms:
     definition: >-
       fundamental concepts or properties of an entity in its environment and governing principles
       for the realization and evolution of this entity and its related life cycle processes
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.2.
     related: [architecture description, entity of interest]
@@ -125,6 +137,7 @@ terms:
   - term: architecture description
     abbreviation: AD
     definition: work product used to express an architecture
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.3.
     notes:
@@ -136,6 +149,7 @@ terms:
     definition: >-
       conventions, principles and practices for the description of architectures established
       within a specific domain of application or community of stakeholders
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.5.
     notes:
@@ -146,6 +160,7 @@ terms:
 
   - term: architecture view
     definition: information part comprising portion of an architecture description
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.7.
     related: [architecture viewpoint, architecture description]
@@ -154,12 +169,14 @@ terms:
     definition: >-
       set of conventions for the creation, interpretation and use of an architecture view to frame
       one or more concerns
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.8.
     related: [architecture view, concern]
 
   - term: concern
     definition: matter of relevance or importance to a stakeholder
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.10.
     related: [stakeholder, architecture viewpoint]
@@ -167,6 +184,7 @@ terms:
   - term: correspondence
     definition: >-
       identified or named relationship between two or more architecture description elements
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.11.
     notes:
@@ -178,6 +196,7 @@ terms:
   - term: entity of interest
     abbreviation: EoI
     definition: subject of an architecture description
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.12.
     related: [architecture description]
@@ -186,6 +205,7 @@ terms:
     definition: >-
       role, position, individual, organization, or classes thereof, having an interest, right,
       share, or claim, in an entity of interest
+    urn:
     origin: adopted
     source: ISO/IEC/IEEE 42010:2022, 3.17.
     related: [concern, entity of interest]
