@@ -172,7 +172,8 @@ group. The publications the Working Group owned stay published.
   issue in `govstack-records`. The Technical Committee approves it (see *Proposals* in
   `publication_tracks.md`).
 - **Every publication is a repository.** A Working Group writes each of its publications in a
-  GitHub repository, and the GovStack compiler renders it at `specs.govstack.global`. A new
+  GitHub repository, and the GovStack compiler renders it at the URL derived from
+  its identifier (see *Publication URLs* in `govstack_namespaces.md`). A new
   specification starts from `bb-template`. What the repository must contain is set in
   `compiling_publications.md`.
 - **Releasing a version.** When a version is ready, a Representative opens its release pull

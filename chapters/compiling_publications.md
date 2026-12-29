@@ -13,7 +13,7 @@ things:
 3. **It writes to GovStack Records.** When a version is released, the compiler records that
    the version exists and where it is published, and records the people credited in it.
 
-This chapter tells a Working Group what its repository must contain for compilation to succeed.
+This chapter tells a Working Group what its repository must contain for compilation to succeed. What a page may contain, its Markdown, links, images and tags, is set in `writing_pages.md`.
 
 ## Repository layout
 
@@ -27,6 +27,10 @@ Every publication repository has these files and folders at its root:
 ├── introduction/   overview, scope, references and terminology
 ├── chapters/       the body of the publication; or requirements/ if it is a specification
 ├── resources/      supporting material: APIs, tests, skills, scripts
+├── LICENSE         the license to the publication
+├── README.md       a readme file for orientation to people viewing the repository
+├── CHANGELOG.md
+├── RELEASE_NOTES.md
 ├── metadata.yml    what the publication is
 ├── authors.yml     who wrote this version
 └── toc.yml         which pages are rendered, and in which order
@@ -55,12 +59,10 @@ urn: govstack:spec:bb:wallet
 owner_group: govstack:wg:cfid
 versions:
   - version: 1.2.0
-    url_suffix: /bb-wallet/1.2.0
     release_date: 2026-06
     short_description: Adds credential presentation.
     latest: true
   - version: 1.1.0
-    url_suffix: /bb-wallet/1.1.0
     release_date: 2025-11-20
     short_description:
 ```
@@ -69,9 +71,9 @@ versions:
 |---|---|---|
 | `name` | yes | The short name of the publication, such as `Wallet`. The compiler adds the publication type. |
 | `abstract` | yes | One paragraph that says what the publication is. |
-| `url` | yes | Where the publication is served. |
+| `url` | no | Informative: where to find the publication, for someone who has only the repository. It does not set where the publication is served, which the compiler derives from `urn` (see *Publication URLs* in `govstack_namespaces.md`). |
 | `repository` | yes | The repository the publication is compiled from. |
-| `urn` | yes | The publication's identifier (see `govstack_namespaces.md`). It names the publication, not a version. |
+| `urn` | yes | The publication's identifier (see `govstack_namespaces.md`). It names the publication, not a version, and decides the URL it is served at. |
 | `owner_group` | yes | The group that owns the publication: a Working Group, `govstack:wg:<id>`, or a team, `govstack:team:<id>`. |
 | `versions` | yes | One entry per version. |
 
@@ -80,10 +82,12 @@ Each entry in `versions` has these fields:
 | Field | Required | Content |
 |---|---|---|
 | `version` | yes | The version number. |
-| `url_suffix` | yes, once released | The path of the version, appended to the site root. |
 | `release_date` | yes, may be empty | `YYYY-MM` or `YYYY-MM-DD`. |
 | `short_description` | yes, may be empty | One sentence that says what the version changes. |
-| `latest` | exactly one entry | `true` on the version served at `url`. Omitted on every other entry. |
+| `latest` | exactly one entry | `true` on the version served at the publication URL. Omitted on every other entry. |
+
+A version has no URL field. The compiler derives the version URL from `urn` and `version`, by the
+rules in *Publication URLs* in `govstack_namespaces.md`.
 
 ## authors.yml
 
@@ -186,6 +190,7 @@ Every publication, whatever its profile:
    identifier.
 7. Has a `toc.yml` in which every listed file exists, and whose subsections, if any, follow the
    rules in *Subsections* above.
+8. Has pages that follow `writing_pages.md`: links and images point to files that exist, and every tag is in the list of accepted tags.
 
 ### Requirement identifier checks
 
@@ -319,9 +324,10 @@ it starts with both. Every file the compiler requires is present in `bb-template
 
 When every check passes, the compiler:
 
-1. **Renders the book.** It produces a static website of the version, served at `url` +
-   `url_suffix`. The version marked `latest` is also served at `url`. For a specification, the
-   book includes the requirement index.
+1. **Renders the book.** It produces a static website of the version, served at its
+   version URL. The version marked `latest` is also served at the publication URL. Both are derived
+   from `urn` (see *Publication URLs* in `govstack_namespaces.md`). For a specification, the book
+   includes the requirement index.
 2. **Opens the records pull request.** It opens one pull request to `govstack-records` that:
    - adds the release record, which says that version *Y* of publication *X* is published at URL
      *Z*. Nothing else about the publication is written to GovStack Records: its content and metadata

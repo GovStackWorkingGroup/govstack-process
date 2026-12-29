@@ -1,6 +1,6 @@
 ---
 title: The future of Reference Use Cases
-status: proposed
+status: draft
 date: 2026-10-06
 decision-makers:
   - Technical Committee

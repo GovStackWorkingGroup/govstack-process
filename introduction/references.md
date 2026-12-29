@@ -33,6 +33,14 @@ title: References
 - ISO/IEC 26552:2019, Software and systems engineering — Tools and methods for product line architecture design, International Organization for Standardization, International Electrotechnical Commission, 2019.
 - The Open Group, The TOGAF Standard, 10th edition, 2022.
 
+## Formats
+
+- CommonMark Spec, version 0.31.2, MacFarlane, J., 2024. <https://spec.commonmark.org/0.31.2/>
+- GitHub Flavored Markdown Spec, GitHub. <https://github.github.com/gfm/>
+- OpenAPI Specification, OpenAPI Initiative. <https://spec.openapis.org/oas/latest.html>
+- Mermaid, diagramming and charting tool. <https://mermaid.js.org/>
+- GitBook documentation, the source of the `{% %}` tag syntax. <https://gitbook.com/docs/>
+
 ## Further reading
 
 Reference architectures:
