@@ -25,20 +25,54 @@ govstack:<class>[:<node>]:<name>
 A publication's identifier is written in the `urn` field of its `metadata.yml`. It names the
 publication, not one version of it. Versions are listed in the same file, under `versions`.
 
+The identifier also decides where the publication is served (see *Publication URLs*).
+
 ## Publication namespaces
 
-| Publication type | Scope | Namespace | Conformance subject | Compilation profile | Resolves at |
+| Publication type | Scope | Namespace | Conformance subject | Compilation profile | Publication path |
 |---|---|---|---|---|---|
-| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | process | `https://specs.govstack.global/process/` |
-| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | ra | `https://specs.govstack.global/ra/<name>` |
-| Specification Framework | Rules for every GovStack specification | `govstack:spec` | specifications | spec | `https://specs.govstack.global/specification-framework/` |
-| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | spec | `https://specs.govstack.global/cfr/` |
-| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | spec | `https://specs.govstack.global/bb-<name>/` |
-| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | guide | `https://specs.govstack.global/guide/<name>` |
-| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | terminology | `https://specs.govstack.global/terminologies/` |
+| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | process | `/process/` |
+| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | ra | `/ra/<name>/` |
+| Specification Framework | Rules for every GovStack specification | `govstack:spec` | specifications | spec | `/specification-framework/` |
+| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | spec | `/cfr/` |
+| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | spec | `/bb/<name>/` |
+| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | guide | `/guide/<name>/` |
+| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | terminology | `/terminologies/` |
 
 The compilation profile names the set of checks the compiler applies to a publication of that
 type (see `compiling_publications.md`).
+
+## Publication URLs
+
+The URL of a publication is derived from its identifier, the `urn` in its `metadata.yml`. Nobody
+chooses it, and no other field sets it. The compiler applies these rules:
+
+1. **The namespace gives the path.** Find the namespace of the `urn` in the table above and take its
+   *Publication path*. A namespace that ends in a colon matches an identifier with exactly one more
+   segment, the name. Any other namespace matches only the identical identifier, so `govstack:spec`
+   gives a path to the Specification Framework and to nothing below it.
+2. **`<name>` is the last segment of the `urn`.** `govstack:spec:bb:wallet` gives `/bb/wallet/`, and
+   `govstack:ra:architecture` gives `/ra/architecture/`.
+3. **The domain is not part of the rule.** Every publication is served on the same publication
+   domain. It is a setting of the publication site, the variable `PAGES_DOMAIN`, so that it can
+   change without a change to any publication or to this chapter.
+4. **The publication URL** is `https://<PAGES_DOMAIN>` followed by the path. It always serves the
+   latest version.
+5. **The version URL** is the publication URL followed by the version number. A pre-release has no
+   version URL, because it is not published.
+
+| `urn` | Version | Publication URL | Version URL |
+|---|---|---|---|
+| `govstack:spec:bb:wallet` | 1.2.0 | `https://<PAGES_DOMAIN>/bb/wallet/` | `https://<PAGES_DOMAIN>/bb/wallet/1.2.0` |
+| `govstack:ra:architecture` | 2.0.0 | `https://<PAGES_DOMAIN>/ra/architecture/` | `https://<PAGES_DOMAIN>/ra/architecture/2.0.0` |
+| `govstack:spec:cfr` | 1.1.0 | `https://<PAGES_DOMAIN>/cfr/` | `https://<PAGES_DOMAIN>/cfr/1.1.0` |
+
+The `url` field of `metadata.yml` is informative. It tells someone who has only the repository where
+to find the publication, and it has no effect on where the publication is served. If it disagrees
+with these rules, the rules apply.
+
+A publication whose `urn` has no path in the table cannot be published until this chapter gives it
+one.
 
 ## Organisational namespaces
 
@@ -87,8 +121,8 @@ that proposes a new publication suggests an identifier in its *Publication Propo
 GovStack Records, and records the identifier in its proposal decision. The owning group then writes it in
 the `urn` field of the publication's `metadata.yml`, and its own identifier in `owner_group`.
 
-A new class or node, such as a new publication type, is a change to this chapter. It follows the
-publication track of the GovStack Process.
+A new class or node, such as a new publication type, is a change to this chapter, which also sets its
+publication path. It follows the publication track of the GovStack Process.
 
 ## Retired namespaces
 
@@ -111,3 +145,6 @@ to their replacement.
 The canonical identifier syntax, and whether a version belongs inside an identifier, are before
 the Architecture Committee as ARCH-ADR-3 and ARCH-ADR-4. This chapter uses the colon syntax
 proposed there. How requirement identifiers are kept stable is proposed in `govstack_records.md`.
+
+The publication path of a shared terminology, `govstack:terminology:<name>`, is not set. The table
+gives a path only to `govstack:terminology` itself.
