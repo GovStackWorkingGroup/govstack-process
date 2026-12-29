@@ -1,6 +1,6 @@
 ---
 title: Name of the role that represents a Working Group
-status: proposed
+status: draft
 date: 2026-10-06
 decision-makers:
   - Technical Committee
