@@ -8,14 +8,15 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 
 ### Added
 
-- Chapter _Writing Pages_: what a page may contain, including its Markdown, front matter, links, images, diagrams and tags, and how to move pages from GitBook. The tags are a proposal and apply once their decision record is accepted. (#15)
+- Chapter _Writing Pages_: what a page may contain, including its Markdown, front matter, links, images, diagrams and tags, and how to move pages from GitBook. The tags are a proposal and apply once [PROC-ADR-5](ADR/PROC-ADR-5.md) is accepted. (#15)
 - _GovStack Namespaces_, _Publication URLs_: rules for deriving the URL of a publication and of each version from its `urn`. The domain is a setting of the publication site, `PAGES_DOMAIN`. (#13)
 - _Compiling Publications_: `LICENSE`, `README.md`, `CHANGELOG.md` and `RELEASE_NOTES.md` in the repository layout, and a common check that pages follow _Writing Pages_. (#13)
 - _References_: a _Formats_ section with CommonMark, GitHub Flavored Markdown, OpenAPI, Mermaid and GitBook. (#13)
-- Decision records, none decided yet (#13):
-  - [Implementation Guides and profiles](ADR/PROC-ADR-X-guides-profiles.md)
-  - [Stable references to requirements](ADR/PROC-TDR-X-req-numbers.md)
-  - [Tags in the Markdown pages of a publication](ADR/PROC-TDR-markdown-tags.md)
+- Decision records, all with the status `proposed`:
+  - [PROC-ADR-3](ADR/PROC-ADR-3.md): who sets the URL a publication is served at. (#11)
+  - [PROC-ADR-4](ADR/PROC-ADR-4.md): stable references to requirements. (#13)
+  - [PROC-ADR-5](ADR/PROC-ADR-5.md): tags in the Markdown pages of a publication. (#13)
+  - [PROC-ADR-6](ADR/PROC-ADR-6.md): Implementation Guides and profiles. (#13)
 - `CHANGELOG.md`.
 
 ### Changed
@@ -24,9 +25,6 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 - **BREAKING:** Building Block specifications are served at `/bb/<name>/` instead of `/bb-<name>/`, in line with the other publication paths. (#13)
 - _GovStack Namespaces_: the namespace table gives a publication path instead of a full URL under `specs.govstack.global`. (#13)
 - _Compiling Publications_: `url` in `metadata.yml` is optional and informative. It no longer decides where a publication is served. (#13)
-- Decision records lost their numbers and have the status `draft`, because they have not been presented to the Architecture Working Group. (#13)
-  - `PROC-ADR-1` is now [Name of the role that represents a Working Group](ADR/PROC-TDR-X-wg-rep.md), a TDR because it is procedural.
-  - `PROC-ADR-2` is now [The future of Reference Use Cases](ADR/PROC-ADR-X-ref-use-cases.md).
 
 ### Removed
 

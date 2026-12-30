@@ -1,6 +1,6 @@
 ---
 title: Tags in the Markdown pages of a publication
-status: draft
+status: proposed
 date: 2026-11-18
 decision-makers:
   - Technical Committee
