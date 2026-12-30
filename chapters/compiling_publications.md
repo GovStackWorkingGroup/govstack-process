@@ -53,7 +53,7 @@ Files are named using `snake_case`, except for requirement files, which are name
 name: Wallet
 abstract: |
   One paragraph that says what the publication is.
-url: https://specs.govstack.global/bb-wallet/
+url: https://specs.govstack.global/bb/wallet/
 repository: https://github.com/GovStackWorkingGroup/bb-wallet
 urn: govstack:spec:bb:wallet
 owner_group: govstack:wg:cfid
