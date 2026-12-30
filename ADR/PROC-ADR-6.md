@@ -1,6 +1,6 @@
 ---
 title: Implementation Guides and profiles
-status: draft
+status: proposed
 date: 2026-12-01
 decision-makers:
   - Technical Committee
