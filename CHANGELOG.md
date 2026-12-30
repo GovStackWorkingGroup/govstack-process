@@ -17,6 +17,7 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
   - [PROC-ADR-4](ADR/PROC-ADR-4.md): stable references to requirements. (#13)
   - [PROC-ADR-5](ADR/PROC-ADR-5.md): tags in the Markdown pages of a publication. (#13)
   - [PROC-ADR-6](ADR/PROC-ADR-6.md): Implementation Guides and profiles. (#13)
+- _Compiling Publications_: `Reviewer` is accepted as a role in `authors.yml`. (#12)
 - `CHANGELOG.md`.
 
 ### Changed
@@ -25,6 +26,7 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 - **BREAKING:** Building Block specifications are served at `/bb/<name>/` instead of `/bb-<name>/`, in line with the other publication paths. (#13)
 - _GovStack Namespaces_: the namespace table gives a publication path instead of a full URL under `specs.govstack.global`. (#13)
 - _Compiling Publications_: `url` in `metadata.yml` is optional and informative. It no longer decides where a publication is served. (#13)
+- `introduction/terminology.yml` follows the machine-readable format set in _Crafting GovStack Terminologies_: every term has a `urn`, left empty until term identifiers are defined. (#12)
 
 ### Removed
 

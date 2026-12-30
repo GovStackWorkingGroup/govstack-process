@@ -16,7 +16,7 @@ informed:
 
 ## Context and Problem Statement
 
-People need to cite a single requirement: another specification that builds on it, a procurement document, a test report, a conformance claim. Today the only way to link to one is through the book of a version, for example `https://specs.govstack.global/bb-wallet/1.2.0/<page>#req-12`. That link is bound to a version and to the page the requirement sits on.
+People need to cite a single requirement: another specification that builds on it, a procurement document, a test report, a conformance claim. Today the only way to link to one is through the book of a version, for example `https://specs.govstack.global/bb/wallet/1.2.0/<page>#req-12`. That link is bound to a version and to the page the requirement sits on.
 
 Much of what is needed already exists:
 
@@ -50,9 +50,9 @@ Prose, other specifications and procurement documents may use either form. Confo
 
 Ways to resolve an unversioned requirement reference to a URL:
 
-1. **Version-independent requirement pages.** The compiler renders one page per numbered requirement outside the versioned book, for example `https://specs.govstack.global/bb-wallet/req/12`. The page shows the current statement, the status, and the versions that contain the requirement and how it changed between them, built from the `requirements.json` of each release.
-2. **Redirect stubs.** The compiler writes a static redirect at `https://specs.govstack.global/bb-wallet/req/12` to the requirement's anchor in the latest version that contains it.
-3. **A stable requirement index.** References point to the requirement index page of the unversioned copy of the book, `https://specs.govstack.global/bb-wallet/requirements#req-12`, which is always the latest version.
+1. **Version-independent requirement pages.** The compiler renders one page per numbered requirement outside the versioned book, for example `https://specs.govstack.global/bb/wallet/req/12`. The page shows the current statement, the status, and the versions that contain the requirement and how it changed between them, built from the `requirements.json` of each release.
+2. **Redirect stubs.** The compiler writes a static redirect at `https://specs.govstack.global/bb/wallet/req/12` to the requirement's anchor in the latest version that contains it.
+3. **A stable requirement index.** References point to the requirement index page of the unversioned copy of the book, `https://specs.govstack.global/bb/wallet/requirements#req-12`, which is always the latest version.
 4. **A resolver service.** A service such as `https://id.govstack.global/govstack:spec:bb:wallet#req-12` resolves any GovStack identifier, versioned or not, from the release records in GovStack Records and the published `requirements.json` files. It also resolves publications, chapters, people and Working Groups.
 
 ## Decision Outcome
