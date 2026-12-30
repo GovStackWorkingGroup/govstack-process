@@ -53,7 +53,7 @@ Files are named using `snake_case`, except for requirement files, which are name
 name: Wallet
 abstract: |
   One paragraph that says what the publication is.
-url: https://specs.govstack.global/bb-wallet/
+url: https://specs.govstack.global/bb/wallet/
 repository: https://github.com/GovStackWorkingGroup/bb-wallet
 urn: govstack:spec:bb:wallet
 owner_group: govstack:wg:cfid
@@ -106,7 +106,7 @@ authors:
 | Field | Required | Content |
 |---|---|---|
 | `name` | yes | The person's name as it is shown in the publication. |
-| `roles` | yes | One or more of `Author`, `Editor`, `Contributor`. |
+| `roles` | yes | One or more of `Author`, `Editor`, `Contributor`, `Reviewer`. |
 | `urn` | yes | The person's identifier, `govstack:person:<id>`. Use the same identifier in every publication the person is credited in (see *Person identifiers* in `govstack_namespaces.md`). |
 | `url` | no | The person's page on a GovStack website. The pages are built later from the person records in GovStack Records. |
 
