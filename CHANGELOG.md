@@ -23,7 +23,7 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 ### Changed
 
 - GovStack Records was renamed to the GovStack Index, its chapter to _GovStack Index_ (`chapters/govstack_index.md`), and its repository to `govstack-index`. The records it holds keep their names: release, proposal, obsoletion and person records.
-- The Specification Framework applies to every GovStack publication, through a core and one extension per publication type. _GovStack Publications_ explains it, and _GovStack Namespaces_ names the extension of each namespace in place of its compilation profile. Proposed in ARCH-ADR-10 of the Specification Framework.
+- The Specification Framework applies to every GovStack publication, through a core and two extensions, one for publications that state requirements and one for the rest. _GovStack Publications_ explains it, and _GovStack Namespaces_ names the extension and the option of each namespace in place of its compilation profile. Proposed in ARCH-ADR-10 of the Specification Framework.
 - `metadata.yml`: version `1.0-draft` became `1.1-draft`.
 - **BREAKING:** Building Block specifications are served at `/bb/<name>/` instead of `/bb-<name>/`, in line with the other publication paths. (#13)
 - _Compiling Publications_: the `snake_case` rule for file names applies only to files listed in `toc.yml`. Other files, such as those under `resources/` and `assets/`, can have any name.
@@ -33,7 +33,7 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 
 ### Removed
 
-- Chapter _Compiling Publications_: moved to the Specification Framework.
+- Chapter _Compiling Publications_: moved to the Specification Framework, where it is part of the core, mostly in _Repository and Compilation_ and _Metadata and Authors_.
 - _Compiling Publications_: the `url_suffix` field of a version in `metadata.yml`. The compiler derives the version URL from `urn` and `version`. (#13)
 
 ### Fixed

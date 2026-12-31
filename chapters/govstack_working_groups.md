@@ -175,10 +175,10 @@ group. The publications the Working Group owned stay published.
   GitHub repository, and the GovStack compiler renders it at the URL derived from
   its identifier (see *Publication URLs* in `govstack_namespaces.md`). A new
   specification starts from `bb-template`. What the repository must contain is set in the
-  Specification Framework, chapter *Compiling Publications*.
+  Specification Framework, *Repository and Compilation*, *Repository Layout*.
 - **Releasing a version.** When a version is ready, a Representative opens its release pull
   request. The Editorial Committee approves it and publishes the release (see *Releasing a
-  version* in the chapter *Compiling Publications* of the Specification Framework).
+  version* in *Repository and Compilation*, *Compilation and Release*, in the Specification Framework).
 - **The publication track.** The stages a publication goes through, from draft to release, and its
   review, are set in `publication_tracks.md`.
 

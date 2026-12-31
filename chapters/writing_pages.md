@@ -27,7 +27,7 @@ title: Writing Pages
 
 A page may use the keys `title`, `status`, `authors` and `references`. `title` is the title of the page. Without it, the title is the first level-1 heading, and without one, the file name.
 
-A specification's requirement files have more keys, set in the Specification Framework, *Structure of Specifications*. Any other key is reported as a warning.
+A specification's requirement files have more keys, set in the Specification Framework, *Modules and Functionalities*, *Functionalities*. Any other key is reported as a warning.
 
 ## Links
 
@@ -189,7 +189,7 @@ Text that contains `{%` and is not a tag. The content is shown as written.
 | `{% swagger %}` | `{% openapi %}` with `src`, `path` and `method` |
 | `{% openapi-operation spec="…" %}` | `{% openapi src="/resources/…" operation="…" %}`, without `src` in a specification. `spec` names an API stored in GitBook, which the compiler cannot read |
 | `{% columns %}`, `{% updates %}` | Not accepted. The compiler keeps their content and drops the tags |
-| `SUMMARY.md` | `toc.yml` (Specification Framework, *Compiling Publications*) |
+| `SUMMARY.md` | `toc.yml` (Specification Framework, *Repository and Compilation*, *Table of Contents*) |
 
 ## To be decided
 

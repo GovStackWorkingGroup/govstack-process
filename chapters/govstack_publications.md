@@ -25,17 +25,17 @@ In general, GovStack Specifications are normative artifacts that can be complied
 The [Specification Framework](govstack:spec) applies to every GovStack publication, not only to specifications. It states its rules as requirements, and the GovStack compiler checks every publication against them:
 
 - Its **core** holds the rules every publication follows: the files of its repository, its metadata, its authors, its table of contents and its pages.
-- It has one **extension** for each type of publication, with the rules of that type. The extension of a publication follows from its namespace (see `govstack_namespaces.md`).
+- It has two **extensions**. *Normative* holds the rules of publications that state requirements, and *Publication* the rules of those that do not. Every publication follows one of them, and what is particular to its type is an **option** in it. Both follow from its namespace (see `govstack_namespaces.md`).
 
-| Publication type | Extension |
-|---|---|
-| Building Block Specifications | `building-block` |
-| Cross-Functional Requirements | `cross-functional-requirements` |
-| Specification Framework | `specification-framework` |
-| Reference Architectures | `ra` |
-| Guides | `guides` |
-| Terminologies | `terminologies` |
-| GovStack Process | `process` |
+| Publication type | Extension | Option |
+|---|---|---|
+| Building Block Specifications | `normative` | `building-block` |
+| Cross-Functional Requirements | `normative` | `cross-functional-requirements` |
+| Specification Framework | `normative` | `specification-framework` |
+| Reference Architectures | `publication` | `reference-architecture` |
+| Guides | `publication` | `guide` |
+| Terminologies | `publication` | `terminology` |
+| GovStack Process | `publication` | `process` |
 
 Reference architectures, guides and this publication stay informative or procedural. They follow the framework in their form only, and no software is assessed against them.
 
@@ -54,4 +54,4 @@ recorded:
 - `govstack_index.md` records the identifiers issued and the versions released.
 
 What a repository needs for compilation and release is set in the Specification Framework, chapter
-[Compiling Publications](govstack:spec#compiling-publications).
+[Repository and Compilation](govstack:spec#repository-and-compilation).

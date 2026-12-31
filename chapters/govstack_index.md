@@ -172,7 +172,7 @@ its `authors.yml`.
   Committee records its decision in `records/proposals/` (see `publication_tracks.md`).
 - **Releases and persons.** When a version is released, the compiler opens a pull request with the
   release record and the updated person records. The Editorial Committee merges it (see
-  *Outputs* in the chapter *Compiling Publications* of the Specification Framework). The only hand edits to person records are the corrections and
+  *Repository and Compilation*, *Outputs*, in the Specification Framework). The only hand edits to person records are the corrections and
   removals described under *Persons*.
 - **Obsoletions.** The Technical Committee adds the obsoletion record (see `publication_tracks.md`).
 - **Publications.** `publications.yml` is regenerated from the records.
@@ -194,8 +194,7 @@ The server is required. The resolver is planned.
 
 The GovStack Index does not record requirements. Each specification keeps its requirement identifiers in
 its own text, and the compiler keeps them stable by comparing each new version with the last
-released version as published (see *Requirement identifier checks* in the
-chapter *Compiling Publications* of the Specification Framework).
+released version as published (see *Requirements*, *Requirement identifier checks*, in the Specification Framework).
 The part the GovStack Index plays is the release record: it tells the compiler where the last released version
 is published, and because a record is never changed, the baseline cannot be moved.
 

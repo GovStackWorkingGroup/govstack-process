@@ -29,20 +29,21 @@ The identifier also decides where the publication is served (see *Publication UR
 
 ## Publication namespaces
 
-| Publication type | Scope | Namespace | Conformance subject | Extension | Publication path |
-|---|---|---|---|---|---|
-| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | `process` | `/process/` |
-| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | `ra` | `/ra/<name>/` |
-| Specification Framework | Rules for every GovStack publication | `govstack:spec` | publications | `specification-framework` | `/specification-framework/` |
-| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | `cross-functional-requirements` | `/cfr/` |
-| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | `building-block` | `/bb/<name>/` |
-| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | `guides` | `/guide/<name>/` |
-| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | `terminologies` | `/terminologies/` |
+| Publication type | Scope | Namespace | Conformance subject | Extension | Option | Publication path |
+|---|---|---|---|---|---|---|
+| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | `publication` | `process` | `/process/` |
+| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | `publication` | `reference-architecture` | `/ra/<name>/` |
+| Specification Framework | Rules for every GovStack publication | `govstack:spec` | publications | `normative` | `specification-framework` | `/specification-framework/` |
+| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | `normative` | `cross-functional-requirements` | `/cfr/` |
+| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | `normative` | `building-block` | `/bb/<name>/` |
+| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | `publication` | `guide` | `/guide/<name>/` |
+| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | `publication` | `terminology` | `/terminologies/` |
 
-The extension is the part of the Specification Framework (`govstack:spec`) that holds the rules for
-publications of that type. They apply together with the core of the framework, which every publication
-follows, and the compiler checks both (see *Rulesets* in the framework's chapter *Compiling
-Publications*).
+The extension is the part of the Specification Framework (`govstack:spec`) that the publication
+follows: `normative` if it states requirements, `publication` if it does not. The option holds what is
+particular to its type. They apply together with the core of the framework, which every publication
+follows, and the compiler checks both (see the framework's *Technical
+Overview*).
 
 ## Publication URLs
 
@@ -96,8 +97,8 @@ one.
 4. **`govstack:process` sits outside `govstack:spec`.** A process document binds GovStack bodies
    and participants through governance. It has no conformance subject and is not a specification.
 5. **Chapters and extensions are addressed by fragment, not by node.** Node identifiers name
-   publications. The extension of `govstack:spec` that holds the rules for Building Block
-   specifications is `govstack:spec#building-block`.
+   publications. The extension of `govstack:spec` that holds the rules for specifications is
+   `govstack:spec#normative`.
 6. **Identifiers are never reassigned.** An identifier that has been issued keeps its meaning,
    even after the object it names is retired.
 
