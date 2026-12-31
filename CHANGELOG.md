@@ -24,6 +24,7 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 
 - `metadata.yml`: version `1.0-draft` became `1.1-draft`.
 - **BREAKING:** Building Block specifications are served at `/bb/<name>/` instead of `/bb-<name>/`, in line with the other publication paths. (#13)
+- _Compiling Publications_: the `snake_case` rule for file names applies only to files listed in `toc.yml`. Other files, such as those under `resources/` and `assets/`, can have any name.
 - _GovStack Namespaces_: the namespace table gives a publication path instead of a full URL under `specs.govstack.global`. (#13)
 - _Compiling Publications_: `url` in `metadata.yml` is optional and informative. It no longer decides where a publication is served. (#13)
 - `introduction/terminology.yml` follows the machine-readable format set in _Crafting GovStack Terminologies_: every term has a `urn`, left empty until term identifiers are defined. (#12)
