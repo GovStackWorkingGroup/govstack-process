@@ -4,7 +4,7 @@ title: GovStack Namespaces
 
 GovStack Namespaces give every object that GovStack refers to a stable identifier: publications,
 Working Groups, teams and persons. This chapter sets the rules for forming identifiers. The
-identifiers that have been issued are recorded in GovStack Records (`govstack_records.md`).
+identifiers that have been issued are recorded in the GovStack Index (`govstack_index.md`).
 The kinds of publication are described in `govstack_publications.md`.
 
 ## Anatomy of an identifier
@@ -80,9 +80,9 @@ one.
 
 | Object type | Scope | Namespace | Maintained by |
 |---|---|---|---|
-| Working Groups | GovStack Working Groups | `govstack:wg:` | Technical Committee, by pull request to GovStack Records |
-| Teams | GovStack teams and committees | `govstack:team:` | Technical Committee, by pull request to GovStack Records |
-| Persons | People credited in a GovStack publication | `govstack:person:` | The compiler, from each publication's `authors.yml` (see `govstack_records.md`) |
+| Working Groups | GovStack Working Groups | `govstack:wg:` | Technical Committee, by pull request to the GovStack Index |
+| Teams | GovStack teams and committees | `govstack:team:` | Technical Committee, by pull request to the GovStack Index |
+| Persons | People credited in a GovStack publication | `govstack:person:` | The compiler, from each publication's `authors.yml` (see `govstack_index.md`) |
 
 ## Rules
 
@@ -108,19 +108,19 @@ person.
 
 - **Form.** The person's name in lowercase, with hyphens between words and without accents:
   María José García becomes `govstack:person:maria-jose-garcia`.
-- **Check GovStack Records first.** If the person already has an identifier, use it. A person has one
+- **Check the GovStack Index first.** If the person already has an identifier, use it. A person has one
   identifier in every publication they are credited in.
 - **A name that is taken gets a suffix.** If another person already has the identifier, add `-2`,
   `-3` and so on: `govstack:person:maria-garcia-2`.
 - **An identifier does not change.** It stays the same if the person's name changes. The name in
-  GovStack Records follows the most recent `authors.yml`.
+  the GovStack Index follows the most recent `authors.yml`.
 
 ## Requesting an identifier
 
 A publication's identifier is assigned when its proposal is approved. The Working Group or team
 that proposes a new publication suggests an identifier in its *Publication Proposal* issue (see
 `publication_tracks.md`). The Technical Committee checks it against these rules and against
-GovStack Records, and records the identifier in its proposal decision. The owning group then writes it in
+the GovStack Index, and records the identifier in its proposal decision. The owning group then writes it in
 the `urn` field of the publication's `metadata.yml`, and its own identifier in `owner_group`.
 
 A new class or node, such as a new publication type, is a change to this chapter, which also sets its
@@ -146,7 +146,7 @@ to their replacement.
 
 The canonical identifier syntax, and whether a version belongs inside an identifier, are before
 the Architecture Committee as ARCH-ADR-3 and ARCH-ADR-4. This chapter uses the colon syntax
-proposed there. How requirement identifiers are kept stable is proposed in `govstack_records.md`.
+proposed there. How requirement identifiers are kept stable is proposed in `govstack_index.md`.
 
 The publication path of a shared terminology, `govstack:terminology:<name>`, is not set. The table
 gives a path only to `govstack:terminology` itself.

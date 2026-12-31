@@ -51,7 +51,7 @@ recorded:
 - `publication_tracks.md` sets out the lifecycle each publication moves through.
 - `govstack_namespaces.md` sets the rules for identifiers.
 - `writing_pages.md` sets out what a page may contain.
-- `govstack_records.md` records the identifiers issued and the versions released.
+- `govstack_index.md` records the identifiers issued and the versions released.
 
 What a repository needs for compilation and release is set in the Specification Framework, chapter
 [Compiling Publications](govstack:spec#compiling-publications).

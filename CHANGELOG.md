@@ -22,6 +22,7 @@ This changelog was reconstructed on 2026-12-29 from the git history. No version 
 
 ### Changed
 
+- GovStack Records was renamed to the GovStack Index, its chapter to _GovStack Index_ (`chapters/govstack_index.md`), and its repository to `govstack-index`. The records it holds keep their names: release, proposal, obsoletion and person records.
 - The Specification Framework applies to every GovStack publication, through a core and one extension per publication type. _GovStack Publications_ explains it, and _GovStack Namespaces_ names the extension of each namespace in place of its compilation profile. Proposed in ARCH-ADR-10 of the Specification Framework.
 - `metadata.yml`: version `1.0-draft` became `1.1-draft`.
 - **BREAKING:** Building Block specifications are served at `/bb/<name>/` instead of `/bb-<name>/`, in line with the other publication paths. (#13)

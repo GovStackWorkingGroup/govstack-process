@@ -11,7 +11,7 @@ title: References
 - GovStack Reference Use Cases. <https://govstack.gitbook.io/use-cases>
 - GovStack Service Patterns. <https://specs.govstack.global/service-patterns>
 - GovStack Code of Conduct. <https://www.govstack.global/coc/>
-- GovStack Records, repository `govstack-records`.
+- The GovStack Index, repository `govstack-index`.
 - GovStack publications compiler, repository `publications-compiler`.
 
 ## Process and governance

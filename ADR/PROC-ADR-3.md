@@ -36,7 +36,7 @@ Who sets the URL of a publication, and where is it written down?
 1. **Keep `url` in `metadata.yml`**, and have the compiler check it against the namespace table.
 2. **Derive the URL from the namespace table.** Remove `url`. The compiler computes the URL from the `urn`, following the *Resolves at* column of *GovStack Namespaces*.
 3. **Derive the URL mechanically from the URN.** Remove `url`. The path is the URN with `govstack:` dropped and `:` replaced by `/`, so `govstack:spec:bb:wallet` is served at `https://specs.govstack.global/spec/bb/wallet/`.
-4. **GovStack Records holds the address.** Remove `url`. The compiler writes the URL of each release into its release record, and GovStack Records is the authority on where a publication is served.
+4. **The GovStack Index holds the address.** Remove `url`. The compiler writes the URL of each release into its release record, and the GovStack Index is the authority on where a publication is served.
 
 Option 4 can be combined with option 2 or 3: one sets the rule, the other records what was published.
 
@@ -44,7 +44,7 @@ Option 4 can be combined with option 2 or 3: one sets the rule, the other record
 
 *To be completed by the Technical Committee.*
 
-Proposed by the author: option 2, with the release record keeping the URL it already carries (`release#req-12`), so that GovStack Records lists where each version was published without becoming the authority for the scheme.
+Proposed by the author: option 2, with the release record keeping the URL it already carries (`release#req-12`), so that the GovStack Index lists where each version was published without becoming the authority for the scheme.
 
 ### Consequences
 
@@ -83,12 +83,12 @@ Confirmed by the Technical Committee, after consulting the Editorial Committee a
 * Bad, because current paths change (`/bb-wallet/` becomes `/spec/bb/wallet/`), so old paths need redirects.
 * Bad, because a bare parent that is also a publication (`govstack:spec`, the Specification Framework) is served at the root of every specification (`/spec/`), which may be confusing.
 
-### Option 4: GovStack Records holds the address
+### Option 4: The GovStack Index holds the address
 
 * Good, because it matches the principle best: the repository says nothing about where it is published.
 * Good, because a publication could move without any change to its repository.
-* Bad, because a reader with only the repository has to look the address up in GovStack Records.
-* Bad, because it adds to GovStack Records, which is deliberately kept to what cannot be read from the publications.
+* Bad, because a reader with only the repository has to look the address up in the GovStack Index.
+* Bad, because it adds to the GovStack Index, which is deliberately kept to what cannot be read from the publications.
 * Bad, because on its own it does not say how the address is chosen: a rule (option 2 or 3) is still needed.
 
 ## More Information
