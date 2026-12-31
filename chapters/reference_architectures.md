@@ -226,8 +226,9 @@ in rural areas.
 
 ## Status of the structure
 
-A reference architecture is not a specification, so the Specification Framework does not apply to
-it and no conformance assessment applies. The required core is a rule of the GovStack Process for
+A reference architecture is not a specification: it states no requirements, and no software is
+assessed against it. It follows the Specification Framework in its form only, through the core and the
+extension `ra`, as every GovStack publication does. The required core is a rule of the GovStack Process for
 the Working Groups that write Domain Reference Architectures. It exists so that Building Block
 specifications can rely on the vocabulary and roles of a Domain Reference Architecture. Publication
 review, as a step of the publication track, checks that the required parts are present.

@@ -53,7 +53,7 @@ Ways to resolve an unversioned requirement reference to a URL:
 1. **Version-independent requirement pages.** The compiler renders one page per numbered requirement outside the versioned book, for example `https://specs.govstack.global/bb/wallet/req/12`. The page shows the current statement, the status, and the versions that contain the requirement and how it changed between them, built from the `requirements.json` of each release.
 2. **Redirect stubs.** The compiler writes a static redirect at `https://specs.govstack.global/bb/wallet/req/12` to the requirement's anchor in the latest version that contains it.
 3. **A stable requirement index.** References point to the requirement index page of the unversioned copy of the book, `https://specs.govstack.global/bb/wallet/requirements#req-12`, which is always the latest version.
-4. **A resolver service.** A service such as `https://id.govstack.global/govstack:spec:bb:wallet#req-12` resolves any GovStack identifier, versioned or not, from the release records in GovStack Records and the published `requirements.json` files. It also resolves publications, chapters, people and Working Groups.
+4. **A resolver service.** A service such as `https://id.govstack.global/govstack:spec:bb:wallet#req-12` resolves any GovStack identifier, versioned or not, from the release records in the GovStack Index and the published `requirements.json` files. It also resolves publications, chapters, people and Working Groups.
 
 ## Decision Outcome
 
@@ -101,7 +101,7 @@ Confirmed by the Technical Committee, after consulting the Architecture Committe
 * Good, because it is the most general: every GovStack identifier resolves the same way.
 * Good, because the URL scheme can change without breaking references.
 * Bad, because it is a running service that someone has to host, secure and pay for.
-* Bad, because it has to read GovStack Records and every release to answer.
+* Bad, because it has to read the GovStack Index and every release to answer.
 
 ## Open Questions
 

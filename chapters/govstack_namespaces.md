@@ -4,7 +4,7 @@ title: GovStack Namespaces
 
 GovStack Namespaces give every object that GovStack refers to a stable identifier: publications,
 Working Groups, teams and persons. This chapter sets the rules for forming identifiers. The
-identifiers that have been issued are recorded in GovStack Records (`govstack_records.md`).
+identifiers that have been issued are recorded in the GovStack Index (`govstack_index.md`).
 The kinds of publication are described in `govstack_publications.md`.
 
 ## Anatomy of an identifier
@@ -29,18 +29,21 @@ The identifier also decides where the publication is served (see *Publication UR
 
 ## Publication namespaces
 
-| Publication type | Scope | Namespace | Conformance subject | Compilation profile | Publication path |
-|---|---|---|---|---|---|
-| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | process | `/process/` |
-| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | ra | `/ra/<name>/` |
-| Specification Framework | Rules for every GovStack specification | `govstack:spec` | specifications | spec | `/specification-framework/` |
-| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | spec | `/cfr/` |
-| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | spec | `/bb/<name>/` |
-| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | guide | `/guide/<name>/` |
-| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | terminology | `/terminologies/` |
+| Publication type | Scope | Namespace | Conformance subject | Extension | Option | Publication path |
+|---|---|---|---|---|---|---|
+| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | `publication` | `process` | `/process/` |
+| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | `publication` | `reference-architecture` | `/ra/<name>/` |
+| Specification Framework | Rules for every GovStack publication | `govstack:spec` | publications | `normative` | `specification-framework` | `/specification-framework/` |
+| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | `normative` | `cross-functional-requirements` | `/cfr/` |
+| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | `normative` | `building-block` | `/bb/<name>/` |
+| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | `publication` | `guide` | `/guide/<name>/` |
+| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | `publication` | `terminology` | `/terminologies/` |
 
-The compilation profile names the set of checks the compiler applies to a publication of that
-type (see `compiling_publications.md`).
+The extension is the part of the Specification Framework (`govstack:spec`) that the publication
+follows: `normative` if it states requirements, `publication` if it does not. The option holds what is
+particular to its type. They apply together with the core of the framework, which every publication
+follows, and the compiler checks both (see the framework's *Technical
+Overview*).
 
 ## Publication URLs
 
@@ -78,9 +81,9 @@ one.
 
 | Object type | Scope | Namespace | Maintained by |
 |---|---|---|---|
-| Working Groups | GovStack Working Groups | `govstack:wg:` | Technical Committee, by pull request to GovStack Records |
-| Teams | GovStack teams and committees | `govstack:team:` | Technical Committee, by pull request to GovStack Records |
-| Persons | People credited in a GovStack publication | `govstack:person:` | The compiler, from each publication's `authors.yml` (see `govstack_records.md`) |
+| Working Groups | GovStack Working Groups | `govstack:wg:` | Technical Committee, by pull request to the GovStack Index |
+| Teams | GovStack teams and committees | `govstack:team:` | Technical Committee, by pull request to the GovStack Index |
+| Persons | People credited in a GovStack publication | `govstack:person:` | The compiler, from each publication's `authors.yml` (see `govstack_index.md`) |
 
 ## Rules
 
@@ -93,9 +96,9 @@ one.
    parent as a publication in its own right.
 4. **`govstack:process` sits outside `govstack:spec`.** A process document binds GovStack bodies
    and participants through governance. It has no conformance subject and is not a specification.
-5. **Chapters are addressed by fragment, not by node.** Node identifiers name publications. The
-   chapter of `govstack:spec` that holds the rules for Building Block specifications is
-   `govstack:spec#bb`.
+5. **Chapters and extensions are addressed by fragment, not by node.** Node identifiers name
+   publications. The extension of `govstack:spec` that holds the rules for specifications is
+   `govstack:spec#normative`.
 6. **Identifiers are never reassigned.** An identifier that has been issued keeps its meaning,
    even after the object it names is retired.
 
@@ -106,19 +109,19 @@ person.
 
 - **Form.** The person's name in lowercase, with hyphens between words and without accents:
   María José García becomes `govstack:person:maria-jose-garcia`.
-- **Check GovStack Records first.** If the person already has an identifier, use it. A person has one
+- **Check the GovStack Index first.** If the person already has an identifier, use it. A person has one
   identifier in every publication they are credited in.
 - **A name that is taken gets a suffix.** If another person already has the identifier, add `-2`,
   `-3` and so on: `govstack:person:maria-garcia-2`.
 - **An identifier does not change.** It stays the same if the person's name changes. The name in
-  GovStack Records follows the most recent `authors.yml`.
+  the GovStack Index follows the most recent `authors.yml`.
 
 ## Requesting an identifier
 
 A publication's identifier is assigned when its proposal is approved. The Working Group or team
 that proposes a new publication suggests an identifier in its *Publication Proposal* issue (see
 `publication_tracks.md`). The Technical Committee checks it against these rules and against
-GovStack Records, and records the identifier in its proposal decision. The owning group then writes it in
+the GovStack Index, and records the identifier in its proposal decision. The owning group then writes it in
 the `urn` field of the publication's `metadata.yml`, and its own identifier in `owner_group`.
 
 A new class or node, such as a new publication type, is a change to this chapter, which also sets its
@@ -144,7 +147,7 @@ to their replacement.
 
 The canonical identifier syntax, and whether a version belongs inside an identifier, are before
 the Architecture Committee as ARCH-ADR-3 and ARCH-ADR-4. This chapter uses the colon syntax
-proposed there. How requirement identifiers are kept stable is proposed in `govstack_records.md`.
+proposed there. How requirement identifiers are kept stable is proposed in `govstack_index.md`.
 
 The publication path of a shared terminology, `govstack:terminology:<name>`, is not set. The table
 gives a path only to `govstack:terminology` itself.
