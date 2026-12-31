@@ -72,7 +72,8 @@ flowchart TD
 | Obsolete | An obsoletion record in `govstack-records` | The Working Group or the Technical Committee proposes it | The Technical Committee decides, and records the decision | Technical Committee |
 
 Drafts and release candidates are checked by the compiler but not published, and their requirements
-do not set a baseline (see `compiling_publications.md`).
+do not set a baseline (see *Requirement identifier checks* in the chapter *Compiling Publications* of
+the Specification Framework).
 
 Not every version goes through every stage:
 
@@ -160,7 +161,7 @@ The Working Group runs the review:
 A Working Group member opens the release pull request, and the Editorial Committee approves it and
 publishes the release. The compiler then renders the book and opens a pull request to
 `govstack-records` with the release record, which the Editorial Committee merges. The steps are
-in *Releasing a version* in `compiling_publications.md`.
+in *Releasing a version*, in the chapter *Compiling Publications* of the Specification Framework.
 
 ## Obsoleting
 

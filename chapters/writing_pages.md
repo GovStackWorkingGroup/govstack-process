@@ -3,9 +3,9 @@ title: Writing Pages
 status: draft
 ---
 
-A page is a Markdown file listed in `toc.yml`. This chapter sets what a page may contain: the Markdown it is written in, its front matter, its links, images and diagrams, and the tags it may use for what Markdown cannot express. The compiler checks every page against these rules and reports what does not follow them (`compiling_publications.md`).
+A page is a Markdown file listed in `toc.yml`. This chapter sets what a page may contain: the Markdown it is written in, its front matter, its links, images and diagrams, and the tags it may use for what Markdown cannot express. The compiler checks every page against these rules and reports what does not follow them. The rules are also stated as requirements in the core of the Specification Framework (`govstack:spec`), which every publication follows.
 
-The chapter sets syntax only. How to write the content of a publication is set by the publication that governs its type: the Specification Framework for specifications, Crafting GovStack Terminologies for terminologies, and the chapters of this publication for the other types.
+The chapter sets syntax only. The files and metadata of every publication are set by the Specification Framework. How to write the content of a publication depends on its type: the Specification Framework sets it for specifications, Crafting GovStack Terminologies for terminologies, and the chapters of this publication for the other types.
 
 The tags in *Tags* below are proposed in PROC-ADR-5 and apply once it is accepted.
 
@@ -31,7 +31,7 @@ A specification's requirement files have more keys, set in the Specification Fra
 
 ## Links
 
-- **Between pages.** Link to another page with its path relative to the current page: `[Compiling Publications](compiling_publications.md)`. The compiler rewrites the link to the rendered page. A link to a page that is not listed in `toc.yml` is reported, because that page is not rendered and the link would break.
+- **Between pages.** Link to another page with its path relative to the current page: `[Publication Tracks](publication_tracks.md)`. The compiler rewrites the link to the rendered page. A link to a page that is not listed in `toc.yml` is reported, because that page is not rendered and the link would break.
 - **To another GovStack publication.** Link with its identifier and, optionally, a fragment: `[Wallet](govstack:spec:bb:wallet)`, `[requirement 4](govstack:spec:bb:wallet#req-4)`. The compiler resolves the identifier to the latest version of the publication (`govstack_namespaces.md`).
 - **Outside GovStack.** Link with an absolute `https` URL.
 
@@ -133,8 +133,8 @@ name: Wallet
 A card that links to another page, or to another publication. `url` follows the rules of *Links*. The card shows the title of the target.
 
 ```markdown
-{% content-ref url="compiling_publications.md" %}
-[Compiling Publications](compiling_publications.md)
+{% content-ref url="publication_tracks.md" %}
+[Publication Tracks](publication_tracks.md)
 {% endcontent-ref %}
 ```
 
@@ -189,7 +189,7 @@ Text that contains `{%` and is not a tag. The content is shown as written.
 | `{% swagger %}` | `{% openapi %}` with `src`, `path` and `method` |
 | `{% openapi-operation spec="…" %}` | `{% openapi src="/resources/…" operation="…" %}`, without `src` in a specification. `spec` names an API stored in GitBook, which the compiler cannot read |
 | `{% columns %}`, `{% updates %}` | Not accepted. The compiler keeps their content and drops the tags |
-| `SUMMARY.md` | `toc.yml` (`compiling_publications.md`) |
+| `SUMMARY.md` | `toc.yml` (Specification Framework, *Compiling Publications*) |
 
 ## To be decided
 

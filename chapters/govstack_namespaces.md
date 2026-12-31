@@ -29,18 +29,20 @@ The identifier also decides where the publication is served (see *Publication UR
 
 ## Publication namespaces
 
-| Publication type | Scope | Namespace | Conformance subject | Compilation profile | Publication path |
+| Publication type | Scope | Namespace | Conformance subject | Extension | Publication path |
 |---|---|---|---|---|---|
-| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | process | `/process/` |
-| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | ra | `/ra/<name>/` |
-| Specification Framework | Rules for every GovStack specification | `govstack:spec` | specifications | spec | `/specification-framework/` |
-| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | spec | `/cfr/` |
-| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | spec | `/bb/<name>/` |
-| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | guide | `/guide/<name>/` |
-| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | terminology | `/terminologies/` |
+| GovStack Process | GovStack publications, publication tracks and Working Groups | `govstack:process` | none | `process` | `/process/` |
+| Reference Architectures | PAERA, the GovStack Architecture and Domain Reference Architectures | `govstack:ra:` | none | `ra` | `/ra/<name>/` |
+| Specification Framework | Rules for every GovStack publication | `govstack:spec` | publications | `specification-framework` | `/specification-framework/` |
+| Cross-Functional Requirements | The cross-functional baseline every Building Block inherits | `govstack:spec:cfr` | software | `cross-functional-requirements` | `/cfr/` |
+| Building Block Specifications | Base namespace for Building Block specifications | `govstack:spec:bb:` | software | `building-block` | `/bb/<name>/` |
+| Guides | Guidance for implementing a GovStack offering in a specific context | `govstack:guide:` | none | `guides` | `/guide/<name>/` |
+| Terminologies | Crafting GovStack Terminologies, and the shared terminologies written under it | `govstack:terminology` | specifications | `terminologies` | `/terminologies/` |
 
-The compilation profile names the set of checks the compiler applies to a publication of that
-type (see `compiling_publications.md`).
+The extension is the part of the Specification Framework (`govstack:spec`) that holds the rules for
+publications of that type. They apply together with the core of the framework, which every publication
+follows, and the compiler checks both (see *Rulesets* in the framework's chapter *Compiling
+Publications*).
 
 ## Publication URLs
 
@@ -93,9 +95,9 @@ one.
    parent as a publication in its own right.
 4. **`govstack:process` sits outside `govstack:spec`.** A process document binds GovStack bodies
    and participants through governance. It has no conformance subject and is not a specification.
-5. **Chapters are addressed by fragment, not by node.** Node identifiers name publications. The
-   chapter of `govstack:spec` that holds the rules for Building Block specifications is
-   `govstack:spec#bb`.
+5. **Chapters and extensions are addressed by fragment, not by node.** Node identifiers name
+   publications. The extension of `govstack:spec` that holds the rules for Building Block
+   specifications is `govstack:spec#building-block`.
 6. **Identifiers are never reassigned.** An identifier that has been issued keeps its meaning,
    even after the object it names is retired.
 
